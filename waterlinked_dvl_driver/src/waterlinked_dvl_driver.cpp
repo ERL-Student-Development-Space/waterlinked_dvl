@@ -144,25 +144,27 @@ auto WaterLinkedDvlDriver::on_configure(const rclcpp_lifecycle::State & /*previo
 
   // Each beam points 22.5° away from the center, LED pointing forward.
   // Transducers are rotated 45° around Z.
+  // Unit vector: x, y = ±sin(22.5°)/sqrt(2), z = cos(22.5°). (Previously the horizontal and vertical
+  // parts were swapped, i.e. the beams pointed 67.5° away from the center.)
   // Beam 1 (+135° from X)
-  dvl_msg_.beam_unit_vec[0].x = -0.6532814824381883;
-  dvl_msg_.beam_unit_vec[0].y = 0.6532814824381883;
-  dvl_msg_.beam_unit_vec[0].z = 0.38268343236508984;
+  dvl_msg_.beam_unit_vec[0].x = -0.27059805007309845;
+  dvl_msg_.beam_unit_vec[0].y = 0.27059805007309845;
+  dvl_msg_.beam_unit_vec[0].z = 0.92387953251128674;
 
   // Beam 2 (-135° from X)
-  dvl_msg_.beam_unit_vec[1].x = -0.6532814824381883;
-  dvl_msg_.beam_unit_vec[1].y = -0.6532814824381883;
-  dvl_msg_.beam_unit_vec[1].z = 0.38268343236508984;
+  dvl_msg_.beam_unit_vec[1].x = -0.27059805007309845;
+  dvl_msg_.beam_unit_vec[1].y = -0.27059805007309845;
+  dvl_msg_.beam_unit_vec[1].z = 0.92387953251128674;
 
   // Beam 3 (-45° from X)
-  dvl_msg_.beam_unit_vec[2].x = 0.6532814824381883;
-  dvl_msg_.beam_unit_vec[2].y = -0.6532814824381883;
-  dvl_msg_.beam_unit_vec[2].z = 0.38268343236508984;
+  dvl_msg_.beam_unit_vec[2].x = 0.27059805007309845;
+  dvl_msg_.beam_unit_vec[2].y = -0.27059805007309845;
+  dvl_msg_.beam_unit_vec[2].z = 0.92387953251128674;
 
   // Beam 4 (+45° from X)
-  dvl_msg_.beam_unit_vec[3].x = 0.6532814824381883;
-  dvl_msg_.beam_unit_vec[3].y = 0.6532814824381883;
-  dvl_msg_.beam_unit_vec[3].z = 0.38268343236508984;
+  dvl_msg_.beam_unit_vec[3].x = 0.27059805007309845;
+  dvl_msg_.beam_unit_vec[3].y = 0.27059805007309845;
+  dvl_msg_.beam_unit_vec[3].z = 0.92387953251128674;
 
   dvl_pub_ = create_publisher<marine_acoustic_msgs::msg::Dvl>("~/velocity_report", rclcpp::SystemDefaultsQoS());
   dvl_water_pub_ =
